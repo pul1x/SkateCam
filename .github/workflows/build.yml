@@ -2,7 +2,7 @@ name: Build IPA
 on: [push, workflow_dispatch]
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v4
       - run: brew install xcodegen && xcodegen
