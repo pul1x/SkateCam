@@ -1,0 +1,19 @@
+name: Build IPA
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen
+      - run: >
+          xcodebuild -project SkateCam.xcodeproj -target SkateCam -configuration Release
+          -sdk iphoneos CODE_SIGNING_ALLOWED=NO SYMROOT="$PWD/out" build
+      - run: |
+          mkdir Payload
+          cp -r out/Release-iphoneos/SkateCam.app Payload/
+          zip -r SkateCam.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SkateCam
+          path: SkateCam.ipa
